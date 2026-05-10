@@ -7,8 +7,8 @@ export default function AboutPage() {
       <nav className="bg-blue-700 text-white py-6 shadow-md">
         <div className="container mx-auto px-4 flex justify-between items-center">
           
-          {/* منصة العلوم باللون الأزرق السماوي الفاتح */}
-          <h1 className="text-xl font-black text-sky-300">منصة العلوم</h1>
+          {/* تم تعديل اللون هنا إلى أزرق فاتح وواضح (Blue 400) */}
+          <h1 className="text-xl font-black text-blue-400">منصة العلوم</h1>
           
           {/* رابط العودة باللون الأبيض الناصع مع ضمان عدم الاختفاء عند الضغط */}
           <Link 

@@ -33,18 +33,19 @@ export default function ExamPage() {
   if (!examStarted) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center p-6" dir="rtl">
-        <div className="max-w-md w-full bg-white rounded-[2.5rem] shadow-2xl border-4 border-cyan-100 overflow-hidden transform transition-all">
-          <div className="bg-linear-to-br from-cyan-500 to-blue-600 p-10 text-center">
-            <div className="bg-white/90 w-20 h-20 rounded-2xl shadow-lg flex items-center justify-center mx-auto mb-6">
-              <span className="text-4xl">✍️</span>
+        {/* تم تكبير العرض هنا من max-w-md إلى max-w-xl */}
+        <div className="max-w-xl w-full bg-white rounded-[3rem] shadow-2xl border-4 border-cyan-100 overflow-hidden transform transition-all hover:scale-[1.02]">
+          <div className="bg-linear-to-br from-cyan-500 to-blue-600 p-14 text-center">
+            <div className="bg-white/90 w-24 h-24 rounded-3xl shadow-lg flex items-center justify-center mx-auto mb-8">
+              <span className="text-5xl">✍️</span>
             </div>
-            <h1 className="text-3xl font-black mb-2 text-white">جاهز للاختبار؟</h1>
-            <p className="text-cyan-50 font-medium">مراجعة وحدة الإخراج في الإنسان</p>
+            <h1 className="text-4xl font-black mb-4 text-white">جاهز للاختبار؟</h1>
+            <p className="text-cyan-50 text-lg font-medium">مراجعة وحدة الإخراج في الإنسان</p>
           </div>
-          <div className="p-10 bg-cyan-50/20 text-center">
+          <div className="p-12 bg-cyan-50/20 text-center">
             <button 
               onClick={() => setExamStarted(true)}
-              className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-black py-5 rounded-2xl text-xl shadow-xl transition-all active:scale-95 border-b-4 border-cyan-700"
+              className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-black py-6 rounded-2xl text-2xl shadow-xl transition-all active:scale-95 border-b-8 border-cyan-700"
             >
               ابدأ الاختبار الآن
             </button>
@@ -55,40 +56,42 @@ export default function ExamPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-6 pb-20" dir="rtl">
+    /* تم تكبير الحاوية من max-w-3xl إلى max-w-4xl */
+    <div className="max-w-4xl mx-auto p-6 pb-20" dir="rtl">
       {/* هيدر ثابت */}
-      <header className="flex justify-between items-center mb-10 bg-cyan-500 p-6 rounded-3xl border-b-4 border-cyan-700 shadow-lg sticky top-4 z-10">
-        <h1 className="text-xl font-black text-white italic">اختبار الجهاز البولي</h1>
-        <div className="text-sm font-black text-cyan-700 bg-white px-5 py-2 rounded-2xl shadow-inner border-2 border-cyan-100">
+      <header className="flex justify-between items-center mb-10 bg-cyan-500 p-8 rounded-[2.5rem] border-b-4 border-cyan-700 shadow-lg sticky top-4 z-10">
+        <h1 className="text-2xl font-black text-white italic">اختبار الجهاز البولي</h1>
+        <div className="text-lg font-black text-cyan-700 bg-white px-6 py-3 rounded-2xl shadow-inner border-2 border-cyan-100">
            أجبت على: {Object.keys(userAnswers).length} / {questions.length}
         </div>
       </header>
 
       {showResult && (
-        <div className="mb-10 p-12 bg-white border-4 border-cyan-500 rounded-[3.5rem] text-center shadow-2xl animate-in fade-in zoom-in duration-500 relative overflow-hidden">
-          <h2 className="text-2xl font-black mb-4 text-cyan-600">نتيجة فحص المعلومات</h2>
-          <div className="text-8xl font-black mb-6 text-cyan-500">{score} / {questions.length}</div>
-          <p className="text-cyan-800 mb-10 font-black text-xl">
+        <div className="mb-10 p-16 bg-white border-4 border-cyan-500 rounded-[4rem] text-center shadow-2xl animate-in fade-in zoom-in duration-500 relative overflow-hidden">
+          <h2 className="text-3xl font-black mb-6 text-cyan-600">نتيجة فحص المعلومات</h2>
+          <div className="text-9xl font-black mb-8 text-cyan-500">{score} / {questions.length}</div>
+          <p className="text-cyan-800 mb-12 font-black text-2xl">
             {score === questions.length ? "عبقري! لقد أتقنت وحدة الإخراج بجدارة 🏆" : "أداء رائع، راجع إجاباتك بالأسفل 🌟"}
           </p>
           <button 
             onClick={() => { setShowResult(false); setUserAnswers({}); setScore(0); setExamStarted(false); }}
-            className="bg-cyan-500 text-white px-14 py-4 rounded-2xl font-black hover:bg-cyan-600 transition-all shadow-lg border-b-4 border-cyan-700"
+            className="bg-cyan-500 text-white px-16 py-5 rounded-3xl text-xl font-black hover:bg-cyan-600 transition-all shadow-lg border-b-4 border-cyan-700"
           >
             إعادة التحدي
           </button>
         </div>
       )}
 
-      <div className="space-y-8">
+      <div className="space-y-10">
         {questions.map((item, idx) => (
-          <div key={item.id} className={`p-8 bg-white rounded-[2.5rem] border-2 transition-all shadow-md ${showResult ? 'border-slate-300' : 'border-cyan-100'}`}>
-            <p className="text-xl font-black mb-8 text-slate-800 leading-relaxed">
-              <span className="bg-cyan-500 text-white w-10 h-10 inline-flex items-center justify-center rounded-2xl ml-4 text-lg shadow-md">{idx + 1}</span>
+          /* تم تكبير المسافات الداخلية p-10 */
+          <div key={item.id} className={`p-10 bg-white rounded-[3rem] border-2 transition-all shadow-xl ${showResult ? 'border-slate-300' : 'border-cyan-100'}`}>
+            <p className="text-2xl font-black mb-10 text-slate-800 leading-relaxed">
+              <span className="bg-cyan-500 text-white w-12 h-12 inline-flex items-center justify-center rounded-2xl ml-4 text-xl shadow-md">{idx + 1}</span>
               {item.q}
             </p>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {item.options.map(opt => {
                 const isSelected = userAnswers[item.id] === opt;
                 const isCorrect = opt === item.ans;
@@ -97,20 +100,15 @@ export default function ExamPage() {
 
                 if (showResult) {
                   if (isCorrect) {
-                    // اللون الأخضر للإجابة الصحيحة (واضح جداً)
-                    buttonStyle = "bg-emerald-500 border-emerald-700 text-white shadow-lg ring-2 ring-emerald-200";
+                    buttonStyle = "bg-emerald-500 border-emerald-700 text-white shadow-lg ring-4 ring-emerald-100";
                   } else if (isSelected && !isCorrect) {
-                    // اللون الأحمر إذا كان اختيارك خطأ
                     buttonStyle = "bg-rose-500 border-rose-700 text-white shadow-lg";
                   } else {
-                    // بقية الأجوبة تظل واضحة بلون رمادي
                     buttonStyle = "bg-slate-100 border-slate-300 text-slate-700 opacity-100";
                   }
                 } else if (isSelected) {
-                  // أثناء الحل
-                  buttonStyle = "border-cyan-500 bg-cyan-100 text-cyan-700 shadow-md translate-y-[-2px]";
+                  buttonStyle = "border-cyan-500 bg-cyan-100 text-cyan-700 shadow-md translate-y-[-4px]";
                 } else {
-                  // الحالة العادية
                   buttonStyle = "border-slate-200 bg-white text-slate-600 hover:bg-cyan-50 hover:border-cyan-200";
                 }
 
@@ -119,11 +117,11 @@ export default function ExamPage() {
                     key={opt}
                     onClick={() => handleSelect(item.id, opt)}
                     disabled={showResult}
-                    className={`p-5 text-center rounded-3xl border-2 transition-all font-black text-base flex flex-col items-center justify-center gap-2 ${buttonStyle}`}
+                    className={`p-6 text-center rounded-[2rem] border-2 transition-all font-black text-xl flex flex-col items-center justify-center gap-3 ${buttonStyle}`}
                   >
-                    <span className="text-lg">{opt}</span>
-                    {showResult && isCorrect && <span className="text-[10px] bg-white text-emerald-700 px-3 py-1 rounded-full uppercase">الإجابة الصحيحة</span>}
-                    {showResult && isSelected && !isCorrect && <span className="text-[10px] bg-white text-rose-700 px-3 py-1 rounded-full uppercase">اختيارك</span>}
+                    <span>{opt}</span>
+                    {showResult && isCorrect && <span className="text-xs bg-white text-emerald-700 px-4 py-1 rounded-full uppercase">الإجابة الصحيحة</span>}
+                    {showResult && isSelected && !isCorrect && <span className="text-xs bg-white text-rose-700 px-4 py-1 rounded-full uppercase">اختيارك</span>}
                   </button>
                 );
               })}
@@ -136,10 +134,10 @@ export default function ExamPage() {
         <button
           onClick={calculateScore}
           disabled={Object.keys(userAnswers).length < questions.length}
-          className={`w-full py-6 rounded-4xl font-black text-2xl my-14 transition-all shadow-xl
+          className={`w-full py-8 rounded-[2.5rem] font-black text-3xl my-16 transition-all shadow-2xl
             ${Object.keys(userAnswers).length < questions.length 
               ? 'bg-slate-200 text-slate-400 cursor-not-allowed' 
-              : 'bg-cyan-500 hover:bg-cyan-600 text-white border-b-4 border-cyan-700'}`}
+              : 'bg-cyan-500 hover:bg-cyan-600 text-white border-b-8 border-cyan-700 active:scale-95'}`}
         >
           {Object.keys(userAnswers).length < questions.length 
             ? `باقي ${questions.length - Object.keys(userAnswers).length} أسئلة` 
