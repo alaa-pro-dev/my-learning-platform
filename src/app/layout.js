@@ -8,20 +8,20 @@ export default function RootLayout({ children }) {
         <header className="bg-white shadow-md p-4">
           <div className="container mx-auto flex flex-col md:flex-row items-center justify-between">
             
-            {/* اسم المنصة */}
-            <h1 className="text-2xl font-bold text-blue-600 mb-4 md:mb-0">
+            {/* اسم المنصة - تم التغيير للأزرق الغامق text-blue-900 */}
+            <h1 className="text-2xl font-extrabold text-blue-900! mb-4 md:mb-0">
               منصة التعلم التفاعلية
             </h1>
 
             {/* روابط التنقل */}
-            <nav className="flex items-center justify-between w-full md:w-auto md:gap-12">
-              <Link href="/" className="hover:text-blue-500 transition-colors flex-1 text-center">
+            <nav className="flex items-center justify-between w-full md:w-auto md:gap-12 text-gray-700 font-medium">
+              <Link href="/" className="hover:text-blue-900 transition-colors flex-1 text-center">
                 الرئيسية
               </Link>
-              <Link href="/units" className="hover:text-blue-500 transition-colors flex-1 text-center px-4">
+              <Link href="/units" className="hover:text-blue-900 transition-colors flex-1 text-center px-4">
                 الوحدات
               </Link>
-              <Link href="/exam" className="hover:text-blue-500 transition-colors flex-1 text-center">
+              <Link href="/exam" className="hover:text-blue-900 transition-colors flex-1 text-center">
                 الاختبارات
               </Link>
             </nav>
